@@ -1,23 +1,25 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.3
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.4
 
-PERBAIKAN UTAMA
-- Tombol Buat prompt kini menampilkan hasil dan otomatis menggulir layar ke bagian 3.
-- Tombol menggunakan event listener JavaScript yang terpusat, bukan onclick inline.
-- Pesan status ditampilkan agar pengguna mengetahui hasil setiap tindakan.
-- Data lokal dari versi 0.2 dibaca dan dimigrasikan ke penyimpanan versi 0.3.
-- Service worker/cache dinaikkan ke v0.3 dan cache versi lama dibersihkan.
+Fokus:
+- Menyiapkan paket produksi video kuliner Shorts realistis 9:16.
+- Naskah voice-over singkat.
+- Storyboard 6 adegan dengan waktu, visual, kamera, narasi, dan subtitle.
+- Prompt visual/video per adegan dalam bahasa Inggris.
+- Arahan audio, editing, caption, deskripsi, hashtag, dan sumber cek fakta.
 
-FITUR
-- Antrean maksimal 6 topik, enam contoh topik.
-- Generator prompt dokumenter per episode atau enam episode sekaligus.
-- Status draf, perlu diperiksa, dan disetujui.
-- Salin prompt, unduh TXT, dan ekspor cadangan JSON.
+PENTING:
+Aplikasi ini menghasilkan prompt teks, bukan merender MP4 atau mengunggah video otomatis.
 
-CARA PEMBARUAN
-1. Cadangkan data dari aplikasi lama dengan tombol Ekspor cadangan JSON jika memungkinkan.
-2. Unggah isi ZIP ini ke repositori GitHub Pages yang sama, timpa file lama (index.html, sw.js, manifest.webmanifest, README.txt).
-3. Buka ulang alamat GitHub Pages di Chrome Android. Jika masih menampilkan tampilan lama, tutup tab aplikasi lalu buka kembali; pada Chrome, hapus data situs/cache untuk alamat GitHub Pages tersebut jika diperlukan.
-4. Periksa tombol Buat prompt pada kartu Rendang. Layar seharusnya berpindah ke bagian 3 dan prompt tampil.
+PEMASANGAN GITHUB PAGES:
+1. Ekstrak ZIP ini.
+2. Buka repository GitHub yang digunakan untuk situs Jelajah Kuliner Nusantara.
+3. Unggah dan timpa empat file dengan nama yang sama:
+   index.html
+   sw.js
+   manifest.webmanifest
+   README.txt
+4. Commit changes.
+5. Buka kembali situs dan muat ulang. Jika tampilan lama masih muncul, tutup tab aplikasi lalu buka kembali atau bersihkan cache situs.
 
-BATASAN
-Aplikasi menyiapkan prompt untuk dikirim ke ChatGPT. Aplikasi ini belum membuat MP4, menjalankan AI di latar belakang, atau mengunggah video ke YouTube. Jangan menaruh password, token OAuth, atau API key di HTML/JavaScript publik.
+DATA:
+Versi 0.4 mempertahankan kunci penyimpanan lokal jkn-v03 agar antrean episode yang tersimpan pada perangkat tetap dibaca. Jangan hapus data situs/browser saat pembaruan.
