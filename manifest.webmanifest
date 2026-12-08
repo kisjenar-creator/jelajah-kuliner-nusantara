@@ -1,0 +1,8 @@
+{
+  "name": "Jelajah Kuliner Nusantara AI",
+  "short_name": "Jelajah Kuliner",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f2",
+  "theme_color": "#173d2b"
+}
