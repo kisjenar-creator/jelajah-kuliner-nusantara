@@ -8,12 +8,12 @@
 </style></head>
 <body><header><div class="muted" style="color:#d6e8d8">AI CULINARY DOCUMENTARY STUDIO</div><h1>Jelajah Kuliner<br>Nusantara</h1><div>Video pendek kuliner Nusantara · format vertikal 9:16</div></header>
 <main>
-<div class="notice info"><b>Prototype 0.5 — Kuliner Shorts realistis + studio video lokal.</b> Siapkan paket naskah dan prompt video pendek bergaya kuliner profesional. Data antrean versi 0.3 tetap digunakan. Aplikasi menyiapkan prompt dan dapat menyusun media pilihan menjadi video WebM; belum menghasilkan adegan AI atau mengunggah otomatis.</div>
+<div class="notice info"><b>Prototype 0.6 — Paket prompt gambar + video 6 adegan dengan kesinambungan visual, serta studio video lokal.</b> Siapkan paket naskah dan prompt video pendek bergaya kuliner profesional. Data antrean versi 0.3 tetap digunakan. Aplikasi menyiapkan prompt dan dapat menyusun media pilihan menjadi video WebM; belum menghasilkan adegan AI atau mengunggah otomatis.</div>
 <div id="globalStatus" class="status" role="status" aria-live="polite"></div>
 <div class="stats"><div class="stat"><b id="total">0/6</b><span class="muted">Topik hari ini</span></div><div class="stat"><b id="review">0</b><span class="muted">Perlu diperiksa</span></div><div class="stat"><b id="approved">0</b><span class="muted">Disetujui</span></div></div>
 <section class="panel"><h2>1 · Tambah episode</h2><div class="grid"><div><label for="food">Nama makanan</label><input id="food" placeholder="Contoh: Papeda"></div><div><label for="region">Daerah/provinsi</label><input id="region" placeholder="Contoh: Papua"></div></div><label for="focus">Fokus cerita (opsional)</label><textarea id="focus" placeholder="Bahan, cara penyajian, tradisi, atau sudut cerita"></textarea><button id="add">Tambah episode</button><button class="alt" id="sample">Isi 6 contoh topik</button></section>
 <section class="panel"><h2>2 · Antrean produksi</h2><div id="episodes" class="episodes"></div><button class="alt" id="all">Buat prompt Shorts 6 episode</button><button class="line" id="backup">Ekspor cadangan JSON</button></section>
-<section class="panel" id="promptSection"><h2>3 · Prompt produksi AI</h2><div class="muted">Hasil berisi naskah, storyboard, arahan kamera, prompt visual, subtitle, dan metadata Shorts. Salin ke AI pembuat video pilihan Anda.</div><div id="promptStatus" class="status" role="status" aria-live="polite">Belum ada prompt yang dibuat.</div><pre id="prompt">Prompt akan muncul di sini.</pre><button class="alt" id="copy">Salin prompt</button><button class="line" id="txt">Unduh TXT</button></section>
+<section class="panel" id="promptSection"><h2>3 · Prompt produksi AI</h2><div class="muted">Hasil berisi naskah, storyboard, 6 prompt gambar referensi, 6 prompt video terpisah, narasi, subtitle, kesinambungan visual, dan metadata Shorts. Buat gambar tiap adegan dahulu, lalu gunakan gambar yang sama sebagai referensi image-to-video.</div><div id="promptStatus" class="status" role="status" aria-live="polite">Belum ada prompt yang dibuat.</div><pre id="prompt">Prompt akan muncul di sini.</pre><button class="alt" id="copy">Salin prompt</button><button class="line" id="txt">Unduh TXT</button></section>
 <section class="panel" id="studio"><h2>4 · Studio video (gratis di perangkat)</h2>
 <div class="notice info">Masukkan hingga 6 gambar atau klip video yang sudah dibuat. Aplikasi menyusunnya menjadi video vertikal 9:16 berdurasi 45 detik. Proses berjalan di browser; tidak memakai Google Flow API atau layanan berbayar.</div>
 <label for="sceneFiles">Gambar/klip adegan 1–6 (pilih berurutan, boleh kurang dari 6)</label><input id="sceneFiles" type="file" accept="image/*,video/*" multiple>
@@ -70,8 +70,24 @@ Buat tabel dengan kolom: waktu, visual, gerakan kamera, voice-over, dan teks sub
 Susun ritme: hook makanan jadi (0–3 dtk); pengenalan makanan/daerah (3–10 dtk); bahan utama (10–17 dtk); proses memasak (17–27 dtk); penyajian dan detail tekstur (27–37 dtk); fakta menarik dan penutup (37–45 dtk).
 Pastikan setiap adegan punya visual yang benar-benar menggambarkan makanan yang dibahas.
 
-5. PROMPT VISUAL PER ADEGAN
-Untuk setiap adegan, tulis prompt gambar/video dalam bahasa Inggris. Gunakan live-action photorealistic food cinematography, authentic Indonesian setting, realistic ingredients and cooking methods, natural appetizing colors, professional soft lighting, detailed food texture, vertical 9:16. Jelaskan subjek, latar, komposisi, pencahayaan, dan gerakan kamera. Jaga konsistensi makanan, alat masak, lokasi, dan suasana antaradegan. Hindari teks/logo acak, watermark, bentuk makanan yang tidak realistis, serta unsur budaya yang tidak sesuai.
+5. PAKET PROMPT GAMBAR DAN VIDEO — WAJIB 6 ADEGAN
+Buat tepat 6 adegan yang membentuk satu cerita utuh dari pembuka sampai penutup. Untuk SETIAP adegan, keluarkan empat bagian terpisah:
+A. Tujuan cerita adegan dan durasi.
+B. PROMPT GAMBAR REFERENSI dalam bahasa Inggris: satu frame vertikal 9:16, live-action photorealistic food documentary photography, authentic Indonesian setting, realistic ingredients and cooking methods, natural appetizing colors, professional soft lighting, detailed food texture. Jelaskan subjek, latar, komposisi, sudut kamera, pencahayaan, dan identitas visual yang harus dipertahankan.
+C. PROMPT VIDEO dalam bahasa Inggris: gunakan gambar adegan yang sama sebagai image reference / first frame. Jelaskan satu aksi utama yang realistis, gerakan subjek, gerakan kamera yang halus, suasana, dan akhir klip yang memudahkan sambungan ke adegan berikutnya. Jangan mengubah bentuk makanan secara ajaib.
+D. Kalimat narasi bahasa Indonesia dan subtitle singkat yang sesuai durasi.
+
+KUNCI KESINAMBUNGAN VISUAL:
+- Sebelum menulis enam prompt, tetapkan VISUAL BIBLE: ciri makanan, bahan, warna, koki (jika ada), pakaian, peralatan, lokasi, waktu, pencahayaan, dan palet warna. Jangan mengarang atribut budaya.
+- Ulangi deskripsi identitas yang relevan di setiap prompt gambar dan video. Jangan hanya menulis “same as previous”. Setiap prompt harus bisa dipakai sendiri.
+- Pertahankan koki, pakaian, dapur, alat masak, bahan, bentuk makanan, dan color grading sepanjang adegan jika tampil.
+- Susun urutan logis sesuai proses kuliner yang benar: hasil jadi sebagai hook, pengenalan, bahan, persiapan, proses memasak, lalu penyajian/penutup. Sesuaikan dengan makanan; jangan memaksakan proses yang tidak relevan.
+- Sambungan klip: akhir adegan 1 menyiapkan perhatian ke adegan 2; adegan 2 ke 3; dan seterusnya. Berikan MATCH CUT atau gerakan kamera yang masuk akal, bukan transisi acak.
+- Hindari perubahan lokasi mendadak, pergantian orang, benda yang muncul/hilang, tangan/jari cacat, bahan berubah, teks acak, logo, dan watermark.
+- Jika detail resep atau tradisi bervariasi, jangan menyatakan satu versi sebagai satu-satunya versi. Tandai [PERLU VERIFIKASI] jika sumber tidak mendukung.
+
+FORMAT OUTPUT WAJIB:
+ADEGAN 1/6 sampai ADEGAN 6/6. Setiap adegan harus punya PROMPT GAMBAR, PROMPT VIDEO, NARASI, SUBTITLE, dan ARAHAN SAMBUNGAN KE ADEGAN BERIKUTNYA. Jangan gabungkan enam prompt menjadi satu prompt panjang.
 
 6. AUDIO DAN EDITING
 Sarankan suasana musik instrumental yang sesuai tanpa meniru lagu tertentu; berikan efek suara alami yang relevan. Jelaskan tempo potongan, transisi sederhana, level narasi yang jelas, dan kapan subtitle tampil. Jangan gunakan musik berhak cipta tanpa izin.
