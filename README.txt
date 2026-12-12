@@ -1,25 +1,26 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.4
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.5
 
-Fokus:
-- Menyiapkan paket produksi video kuliner Shorts realistis 9:16.
-- Naskah voice-over singkat.
-- Storyboard 6 adegan dengan waktu, visual, kamera, narasi, dan subtitle.
-- Prompt visual/video per adegan dalam bahasa Inggris.
-- Arahan audio, editing, caption, deskripsi, hashtag, dan sumber cek fakta.
+Isi:
+- index.html: aplikasi utama, antrean episode, generator prompt, studio video lokal.
+- manifest.webmanifest: konfigurasi instalasi PWA.
+- sw.js: cache offline.
 
-PENTING:
-Aplikasi ini menghasilkan prompt teks, bukan merender MP4 atau mengunggah video otomatis.
+Fitur Prototype 0.5:
+- Mempertahankan alur episode dan prompt dari 0.4.
+- Studio video lokal: pilih hingga 6 gambar/klip, opsional audio narasi, subtitle per adegan.
+- Menyusun media menjadi video vertikal 720x1280 (9:16) dalam format WebM menggunakan browser.
 
-PEMASANGAN GITHUB PAGES:
-1. Ekstrak ZIP ini.
-2. Buka repository GitHub yang digunakan untuk situs Jelajah Kuliner Nusantara.
-3. Unggah dan timpa empat file dengan nama yang sama:
-   index.html
-   sw.js
-   manifest.webmanifest
-   README.txt
-4. Commit changes.
-5. Buka kembali situs dan muat ulang. Jika tampilan lama masih muncul, tutup tab aplikasi lalu buka kembali atau bersihkan cache situs.
+Cara pakai:
+1. Buka aplikasi melalui HTTPS di Chrome versi terbaru.
+2. Buat prompt seperti biasa dan siapkan gambar/klip tiap adegan.
+3. Di bagian Studio video, pilih media sesuai urutan adegan.
+4. Tambahkan audio narasi opsional dan subtitle (satu baris per adegan).
+5. Tekan Buat video, tunggu proses selesai, lalu Unduh video WebM.
 
-DATA:
-Versi 0.4 mempertahankan kunci penyimpanan lokal jkn-v03 agar antrean episode yang tersimpan pada perangkat tetap dibaca. Jangan hapus data situs/browser saat pembaruan.
+Batasan penting:
+- Tidak menghasilkan gambar/video AI sendiri dan tidak terhubung langsung ke Google Flow.
+- Tidak mengunggah ke YouTube.
+- Ekspor WebM, bukan MP4. Jika perlu MP4, gunakan editor video untuk konversi.
+- Proses render berjalan di perangkat; file besar membutuhkan memori dan baterai.
+- Semua fitur studio berjalan lokal tanpa API key atau biaya bulanan.
+- Data antrean tersimpan di localStorage perangkat/browser. Ekspor cadangan JSON secara berkala.
