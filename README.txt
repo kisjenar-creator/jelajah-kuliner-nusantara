@@ -1,24 +1,27 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.5
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.6
 
 Isi:
 - index.html: aplikasi utama, antrean episode, generator prompt, studio video lokal.
 - manifest.webmanifest: konfigurasi instalasi PWA.
 - sw.js: cache offline.
 
-Fitur Prototype 0.5:
-- Mempertahankan alur episode dan prompt dari 0.4.
+Fitur Prototype 0.6:
+- Mempertahankan antrean episode dan data versi sebelumnya pada penyimpanan browser yang sama.
+- Menghasilkan paket 6 prompt gambar referensi dan 6 prompt video yang saling berkesinambungan, beserta storyboard, narasi, subtitle, dan metadata Shorts.
 - Studio video lokal: pilih hingga 6 gambar/klip, opsional audio narasi, subtitle per adegan.
 - Menyusun media menjadi video vertikal 720x1280 (9:16) dalam format WebM menggunakan browser.
 
 Cara pakai:
 1. Buka aplikasi melalui HTTPS di Chrome versi terbaru.
 2. Buat prompt seperti biasa dan siapkan gambar/klip tiap adegan.
-3. Di bagian Studio video, pilih media sesuai urutan adegan.
-4. Tambahkan audio narasi opsional dan subtitle (satu baris per adegan).
-5. Tekan Buat video, tunggu proses selesai, lalu Unduh video WebM.
+3. Buat prompt Shorts untuk Rendang, lalu gunakan enam prompt gambar dan enam prompt video secara berurutan pada layanan pembuat media pilihan.
+4. Simpan hasil enam adegan ke perangkat.
+5. Di bagian Studio video, pilih media sesuai urutan adegan.
+6. Tambahkan audio narasi opsional dan subtitle (satu baris per adegan).
+7. Tekan Buat video, tunggu proses selesai, lalu Unduh video WebM.
 
 Batasan penting:
-- Tidak menghasilkan gambar/video AI sendiri dan tidak terhubung langsung ke Google Flow.
+- Tidak menghasilkan gambar/video AI sendiri dan tidak terhubung langsung ke Google Flow; prompt digunakan pada layanan AI pilihan pengguna.
 - Tidak mengunggah ke YouTube.
 - Ekspor WebM, bukan MP4. Jika perlu MP4, gunakan editor video untuk konversi.
 - Proses render berjalan di perangkat; file besar membutuhkan memori dan baterai.
