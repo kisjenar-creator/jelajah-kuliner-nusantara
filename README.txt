@@ -1,11 +1,15 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.6
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.7
 
 Isi:
 - index.html: aplikasi utama, antrean episode, generator prompt, studio video lokal.
 - manifest.webmanifest: konfigurasi instalasi PWA.
 - sw.js: cache offline.
 
-Fitur Prototype 0.6:
+Fitur Prototype 0.7:
+- Memperbaiki pemutaran klip pertama dan perpindahan antar-klip.
+- Pratinjau menghasilkan video bergerak, bukan hanya gambar diam.
+- Menolak file gambar dan menampilkan nama file beserta jenis media.
+
 - Mempertahankan antrean episode dan data versi sebelumnya pada penyimpanan browser yang sama.
 - Menghasilkan paket 6 prompt gambar referensi dan 6 prompt video yang saling berkesinambungan, beserta storyboard, narasi, subtitle, dan metadata Shorts.
 - Studio video lokal: pilih hingga 6 gambar/klip, opsional audio narasi, subtitle per adegan.
@@ -16,9 +20,9 @@ Cara pakai:
 2. Buat prompt seperti biasa dan siapkan gambar/klip tiap adegan.
 3. Buat prompt Shorts untuk Rendang, lalu gunakan enam prompt gambar dan enam prompt video secara berurutan pada layanan pembuat media pilihan.
 4. Simpan hasil enam adegan ke perangkat.
-5. Di bagian Studio video, pilih media sesuai urutan adegan.
+5. Di bagian Studio video, pilih KLIP VIDEO hasil image-to-video sesuai urutan adegan (bukan gambar referensi). Pastikan daftar file menunjukkan VIDEO.
 6. Tambahkan audio narasi opsional dan subtitle (satu baris per adegan).
-7. Tekan Buat video, tunggu proses selesai, lalu Unduh video WebM.
+7. Tekan Pratinjau video untuk membuat dan memeriksa hasil bergerak. Jika benar, tekan Buat video, tunggu proses selesai, lalu Unduh video WebM.
 
 Batasan penting:
 - Tidak menghasilkan gambar/video AI sendiri dan tidak terhubung langsung ke Google Flow; prompt digunakan pada layanan AI pilihan pengguna.
