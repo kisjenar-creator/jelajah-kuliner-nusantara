@@ -1,23 +1,27 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.10.1
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.11
 
 Isi paket:
 - index.html: aplikasi utama.
-- sw.js: service worker dengan cache baru dan pembaruan halaman berbasis jaringan.
+- sw.js: service worker dengan cache baru jkn-v11.
 - manifest.webmanifest: konfigurasi PWA.
 
-Perbaikan 0.10.1:
-- Memperbarui identitas cache dari versi lama ke jkn-v10-1 agar service worker lama diganti.
-- Halaman utama menggunakan strategi network-first saat online agar index.html terbaru tidak tertahan cache lama.
-- Daftar klip menampilkan nama file dan tombol ↑/↓ untuk mengatur urutan secara manual.
-- Urutan yang terlihat di daftar itulah urutan yang dipakai saat pratinjau dan ekspor video.
+Perubahan 0.11:
+- Studio video menerima tepat 6 klip dan mempertahankan urutan manual.
+- Durasi dasar 8 detik per klip (48 detik total).
+- Judul pembuka tampil 7 detik dengan animasi masuk dan huruf tebal modern yang menyesuaikan lebar layar.
+- Tidak ada subtitle yang dibakar ke dalam video.
+- Transisi dissolve sederhana 0,4 detik pada sambungan klip.
+- Audio narasi dan musik latar opsional; musik otomatis diturunkan volumenya.
+- Jika narasi lebih panjang dari 48 detik, video menahan gambar akhir agar narasi tidak terpotong.
+- Persetujuan video membuka akses ke persiapan metadata dan YouTube Studio. Metadata dapat diunduh/disalin.
+- Upload satu klik dengan pengisian metadata otomatis BELUM aktif karena membutuhkan backend aman dan OAuth resmi YouTube; paket statis tidak menyimpan kredensial/token.
+- Ekspor tetap WebM 540x960.
 
 Cara memperbarui GitHub Pages:
 1. Ekstrak ZIP.
-2. Buka folder jkn05 di dalam ZIP.
-3. Unggah dan timpa index.html, sw.js, manifest.webmanifest ke folder repository yang sama dengan file aplikasi lama.
-4. Commit perubahan. Tunggu GitHub Pages selesai menerbitkan.
-5. Buka situs di Chrome, muat ulang. Jika masih menampilkan versi lama, buka setelan situs Chrome lalu hapus data situs/cache untuk alamat GitHub Pages tersebut, kemudian buka ulang.
-6. Pastikan tulisan di bagian atas menyebut Prototype 0.10.1 dan footer juga menyebut Prototype 0.10.1.
-7. Pilih klip. Daftar bernomor ADEGAN 1, ADEGAN 2, dan seterusnya harus muncul di bawah pemilih file, masing-masing dengan tombol ↑ dan ↓. Atur urutan sebelum membuat video.
+2. Buka folder jkn05.
+3. Unggah dan timpa index.html, sw.js, manifest.webmanifest di repository.
+4. Commit perubahan dan tunggu GitHub Pages menerbitkan.
+5. Buka ulang situs. Pastikan footer menunjukkan Prototype 0.11. Jika cache lama muncul, hapus data situs/cache GitHub Pages di Chrome.
 
-Catatan: perubahan ini memperbaiki pembaruan cache dan pengaturan urutan. Kinerja render video tetap bergantung pada kemampuan HP dan ukuran/codec klip. Ekspor masih WebM lokal, bukan MP4, dan aplikasi tidak menghasilkan video AI sendiri.
+Catatan: transisi 0,4 detik dibuat sebagai dissolve pada ujung slot klip, sehingga durasi dasar tetap 48 detik. Kinerja render bergantung pada kemampuan HP, ukuran file, codec, dan browser.
