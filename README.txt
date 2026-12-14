@@ -1,37 +1,56 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.12
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.13
 
 Isi paket:
 - index.html: aplikasi utama.
-- sw.js: service worker dengan cache baru jkn-v12.
+- sw.js: service worker dengan cache baru jkn-v13.
 - manifest.webmanifest: konfigurasi PWA.
 
-Perubahan 0.11:
-- Studio video menerima tepat 6 klip dan mempertahankan urutan manual.
-- Durasi dasar 8 detik per klip (48 detik total).
-- Judul pembuka tampil 7 detik dengan animasi masuk dan huruf tebal modern yang menyesuaikan lebar layar.
-- Tidak ada subtitle yang dibakar ke dalam video.
-- Transisi dissolve sederhana 0,4 detik pada sambungan klip.
-- Audio narasi dan musik latar opsional; musik otomatis diturunkan volumenya.
-- Jika narasi lebih panjang dari 48 detik, video menahan gambar akhir agar narasi tidak terpotong.
-- Persetujuan video membuka akses ke persiapan metadata dan YouTube Studio. Metadata dapat diunduh/disalin.
-- Upload satu klik dengan pengisian metadata otomatis BELUM aktif karena membutuhkan backend aman dan OAuth resmi YouTube; paket statis tidak menyimpan kredensial/token.
-- Ekspor tetap WebM 540x960.
+Yang dipertahankan dari 0.12:
+- Antrean episode dan prompt produksi.
+- Studio yang menyusun tepat 6 klip video berurutan.
+- Judul pembuka, audio narasi/musik opsional, dan transisi dissolve 0,4 detik.
+- Ekspor WebM vertikal 540x960.
+- Tombol Perbaiki Video dan Setujui Video.
+- Metadata judul/deskripsi dan unduh metadata.
+
+Perubahan 0.13:
+- Kolom OAuth Client ID Web application.
+- Tombol Hubungkan akun YouTube menggunakan Google Identity Services token model.
+- Upload video WebM melalui YouTube Data API videos.insert dengan uploadType=resumable.
+- Upload hanya dapat dimulai jika video sudah disetujui dan tombol Upload video yang disetujui ditekan.
+- Privasi default adalah Private; pengguna dapat memilih Unlisted atau Public secara sadar sebelum upload.
+- Token akses hanya disimpan sementara di memori halaman; token tidak ditulis ke localStorage.
+- Client ID disimpan lokal pada perangkat. Client Secret tidak digunakan dan tidak boleh dimasukkan ke halaman web.
+- Jika klip, urutan, judul, atau audio berubah, hasil render lama dibatalkan dan perlu dibuat ulang serta disetujui lagi.
+
+PENTING — konfigurasi Google Cloud:
+1. YouTube Data API v3 harus Enabled pada project yang sama.
+2. OAuth Client harus bertipe Web application.
+3. Authorized JavaScript origins harus tepat: https://kisjenar-creator.github.io (tanpa path).
+4. Audience masih Testing: akun Google yang dipakai untuk menghubungkan YouTube harus sudah tercantum di Test users.
+5. Pada aplikasi, masukkan OAuth Client ID yang berakhiran .apps.googleusercontent.com.
+6. Jangan pernah memasukkan Client Secret ke aplikasi statis, repository GitHub, atau chat.
+7. Persetujuan Google OAuth untuk scope youtube.upload harus diberikan oleh pemilik akun/channel yang akan mengunggah video.
 
 Cara memperbarui GitHub Pages:
 1. Ekstrak ZIP.
 2. Buka folder jkn05.
-3. Unggah dan timpa index.html, sw.js, manifest.webmanifest di repository.
+3. Unggah dan timpa index.html, sw.js, manifest.webmanifest di repository GitHub Pages.
 4. Commit perubahan dan tunggu GitHub Pages menerbitkan.
-5. Buka ulang situs. Pastikan footer menunjukkan Prototype 0.11. Jika cache lama muncul, hapus data situs/cache GitHub Pages di Chrome.
+5. Buka ulang situs dan muat ulang halaman. Jika masih versi lama, hapus cache/data situs lalu buka lagi.
 
-Catatan: transisi 0,4 detik dibuat sebagai dissolve pada ujung slot klip, sehingga durasi dasar tetap 48 detik. Kinerja render bergantung pada kemampuan HP, ukuran file, codec, dan browser.
+Cara uji aman:
+1. Buat satu video uji yang tidak sensitif.
+2. Putar dan periksa hasilnya.
+3. Tekan Setujui video.
+4. Masukkan Client ID, lalu Hubungkan akun YouTube menggunakan akun pemilik channel yang terdaftar sebagai Test user.
+5. Biarkan privasi Private untuk uji pertama.
+6. Tekan Upload video yang disetujui hanya jika benar-benar siap.
+7. Tunggu hasil dan buka tautan video. Video mungkin masih diproses oleh YouTube.
 
-
-Perubahan Prototype 0.12:
-- Tombol Perbaiki Video tersedia setelah video berhasil dibuat.
-- Perbaiki Video membatalkan persetujuan dan mengembalikan pengguna ke pengaturan studio.
-- Setujui Video mengaktifkan persiapan metadata dan tombol menuju YouTube Studio.
-- Label tombol menjelaskan bahwa upload masih manual sementara.
-- Upload otomatis satu klik belum aktif; memerlukan backend HTTPS, Google OAuth, dan YouTube Data API. Memiliki channel YouTube saja belum cukup untuk mengaktifkan integrasi.
-
-Pemasangan: timpa index.html, sw.js, dan manifest.webmanifest dari folder jkn05 di repository GitHub Pages, lalu commit.
+Batasan:
+- Integrasi ini menggunakan token browser sementara. Jika token kedaluwarsa atau halaman ditutup, hubungkan kembali akun.
+- Upload satu permintaan media penuh menggunakan sesi resumable; pemulihan otomatis setelah koneksi putus belum disediakan pada versi ini. Jika gagal, coba upload ulang setelah memastikan tidak ada video duplikat.
+- Ekspor tetap WebM 540x960; kualitas dan kompatibilitas dipengaruhi perangkat dan browser.
+- Ini belum menyediakan penjadwalan, upload otomatis harian, atau render AI di cloud.
+- Aplikasi belum diuji dengan akun/channel nyata. Keberhasilan akhir bergantung pada izin OAuth, konfigurasi Google Cloud, kuota, jaringan, dan respons YouTube.
