@@ -10,7 +10,7 @@
 </style></head>
 <body><header><div class="muted" style="color:#d6e8d8">AI CULINARY DOCUMENTARY STUDIO</div><h1>Jelajah Kuliner<br>Nusantara</h1><div>Video pendek kuliner Nusantara · format vertikal 9:16</div></header>
 <main>
-<div class="notice info"><b>Prototype 0.13 — Studio video, persetujuan, dan koneksi YouTube melalui OAuth Google Identity Services. Upload dilakukan hanya setelah video disetujui dan tombol upload ditekan.</div>
+<div class="notice info"><b>Prototype 0.14 — Transisi Slide, studio video, persetujuan, dan koneksi YouTube melalui OAuth Google Identity Services. Upload dilakukan hanya setelah video disetujui dan tombol upload ditekan.</div>
 <div id="globalStatus" class="status" role="status" aria-live="polite"></div>
 <div class="stats"><div class="stat"><b id="total">0/6</b><span class="muted">Topik hari ini</span></div><div class="stat"><b id="review">0</b><span class="muted">Perlu diperiksa</span></div><div class="stat"><b id="approved">0</b><span class="muted">Disetujui</span></div></div>
 <section class="panel"><h2>1 · Tambah episode</h2><div class="grid"><div><label for="food">Nama makanan</label><input id="food" placeholder="Contoh: Papeda"></div><div><label for="region">Daerah/provinsi</label><input id="region" placeholder="Contoh: Papua"></div></div><label for="focus">Fokus cerita (opsional)</label><textarea id="focus" placeholder="Bahan, cara penyajian, tradisi, atau sudut cerita"></textarea><button id="add">Tambah episode</button><button class="alt" id="sample">Isi 6 contoh topik</button></section>
@@ -24,7 +24,7 @@
 <label for="musicFile">Musik latar (opsional)</label><input id="musicFile" type="file" accept="audio/*">
 <div class="grid"><div><label for="videoTitle">Judul video / pembuka</label><input id="videoTitle" value="Rendang Minangkabau"></div><div><label>Durasi klip</label><input value="8 detik × 6 klip" readonly></div></div>
 <label for="narrationText">Naskah narasi / transkripsi untuk deskripsi YouTube</label><textarea id="narrationText" rows="4" placeholder="Tempelkan naskah narasi lengkap di sini. Naskah ini menjadi transkripsi yang disiapkan untuk YouTube."></textarea>
-<div class="notice info">Judul tampil 7 detik dengan animasi masuk. Tidak ada subtitle di video. Enam klip disusun sesuai urutan di atas. Transisi dissolve sederhana 0,4 detik. Jika audio narasi lebih panjang dari 48 detik, video akan menahan gambar akhir agar narasi tidak terpotong.</div>
+<div class="notice info">Judul tampil 7 detik dengan animasi masuk. Tidak ada subtitle di video. Enam klip disusun sesuai urutan di atas. Transisi Slide horizontal 0,4 detik; klip berikutnya bergerak masuk menutupi klip sebelumnya tanpa jeda layar hitam. Jika audio narasi lebih panjang dari 48 detik, video akan menahan gambar akhir agar narasi tidak terpotong.</div>
 <button id="previewVideo" class="alt">Pratinjau video</button><button id="renderVideo">Buat video final</button>
 <div id="renderStatus" class="status" role="status" aria-live="polite">Belum ada proses video.</div>
 <video id="videoPreview" controls playsinline style="display:none;width:100%;max-width:360px;background:#111;border-radius:12px"></video>
@@ -40,7 +40,7 @@
 <p class="muted">Catatan: hasil ekspor WebM 540×960. Video dibuat dari enam klip yang dipilih, bukan digenerasi AI oleh aplikasi. Transkripsi YouTube disiapkan dari naskah yang ditempelkan; aplikasi tidak mengubah audio menjadi teks secara otomatis.</p>
 </section>
 <section class="panel"><h2>5 · Checklist sebelum produksi</h2><label><input type="checkbox" style="width:auto"> Fakta dan daerah asal diverifikasi.</label><label><input type="checkbox" style="width:auto"> Visual sesuai dengan kuliner dan budaya.</label><label><input type="checkbox" style="width:auto"> Musik, gambar, dan video memiliki izin.</label><label><input type="checkbox" style="width:auto"> Narasi, audio, transisi, dan durasi diperiksa.</label><label><input type="checkbox" style="width:auto"> Konten orisinal, tidak repetitif, dan bernilai edukasi.</label><p class="muted">Checklist manual; tidak mengubah status episode secara otomatis.</p></section>
-<section class="panel"><h2>6 · Batas teknis</h2><ul class="muted"><li>Mesin AI/render perlu komputasi cloud atau komputer yang memadai.</li><li>YouTube upload memerlukan YouTube Data API dan OAuth resmi.</li><li>Client Secret tidak boleh dimasukkan ke halaman web. Koneksi browser memakai OAuth token sementara; token tidak disimpan permanen.</li><li>Penjadwalan tetap memerlukan backend aktif; timer HP tidak cukup.</li><li>Kuota gratis tidak menjamin enam render AI setiap hari.</li></ul></section><footer class="muted">Jelajah Kuliner Nusantara AI · Prototype 0.13</footer></main>
+<section class="panel"><h2>6 · Batas teknis</h2><ul class="muted"><li>Mesin AI/render perlu komputasi cloud atau komputer yang memadai.</li><li>YouTube upload memerlukan YouTube Data API dan OAuth resmi.</li><li>Client Secret tidak boleh dimasukkan ke halaman web. Koneksi browser memakai OAuth token sementara; token tidak disimpan permanen.</li><li>Penjadwalan tetap memerlukan backend aktif; timer HP tidak cukup.</li><li>Kuota gratis tidak menjamin enam render AI setiap hari.</li></ul></section><footer class="muted">Jelajah Kuliner Nusantara AI · Prototype 0.14</footer></main>
 <script>
 'use strict';
 const KEY='jkn-v03', OLD_KEY='jkn-v02';
@@ -102,7 +102,7 @@ FORMAT OUTPUT WAJIB:
 ADEGAN 1/6 sampai ADEGAN 6/6. Setiap adegan harus punya PROMPT GAMBAR, PROMPT VIDEO, NARASI, dan ARAHAN SAMBUNGAN KE ADEGAN BERIKUTNYA. Tidak ada subtitle di video final. Jangan gabungkan enam prompt menjadi satu prompt panjang.
 
 6. AUDIO DAN EDITING
-Sarankan suasana musik instrumental yang sesuai tanpa meniru lagu tertentu; berikan efek suara alami yang relevan. Jelaskan tempo potongan, transisi dissolve 0,4 detik, level narasi yang jelas, dan judul pembuka selama 7 detik. Jangan gunakan subtitle. Jangan gunakan musik berhak cipta tanpa izin.
+Sarankan suasana musik instrumental yang sesuai tanpa meniru lagu tertentu; berikan efek suara alami yang relevan. Jelaskan tempo potongan, transisi Slide horizontal 0,4 detik, level narasi yang jelas, dan judul pembuka selama 7 detik. Jangan gunakan subtitle. Jangan gunakan musik berhak cipta tanpa izin.
 
 7. CAPTION DAN PUBLIKASI
 Buat caption singkat, deskripsi YouTube Shorts, 5–8 hashtag relevan, dan satu pertanyaan untuk mengundang komentar.
@@ -124,7 +124,7 @@ function downloadFile(name,content,type){const url=URL.createObjectURL(new Blob(
 $('txt').addEventListener('click',()=>{if(!promptText){setStatus('Buat prompt terlebih dahulu.',true);return}downloadFile('prompt-jelajah-kuliner.txt',promptText,'text/plain;charset=utf-8');setStatus('File TXT disiapkan untuk diunduh.')});
 $('backup').addEventListener('click',()=>{downloadFile('jkn-backup.json',JSON.stringify(data,null,2),'application/json');setStatus('Cadangan JSON disiapkan untuk diunduh.')});
 
-// Studio video lokal Prototype 0.13.
+// Studio video lokal Prototype 0.14.
 let selectedMedia=[], renderedUrl=null, renderedBlob=null, videoApproved=false, lastMetadata='';
 let youtubeAccessToken='', youtubeTokenExpiry=0, youtubeTokenClient=null, youtubeUploading=false;
 const CLIENT_ID_KEY='jkn-youtube-oauth-client-id';
@@ -170,13 +170,24 @@ async function makeLocalVideo(isPreview){
  try{recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),videoBitsPerSecond:2400000,audioBitsPerSecond:160000})}catch(e){status.textContent='Browser gagal memulai render. Coba klip lebih ringan.';media.forEach(m=>URL.revokeObjectURL(m.url));return;}
  const stopped=new Promise(resolve=>{recorder.onstop=resolve});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.start(250);
  const preview=$('videoPreview');preview.style.display='block';preview.muted=false;let start=0,active=-1,lastStatus=0,transitionNext=-1;
- async function activate(index){if(index===active)return;const previous=active;if(previous>=0)media[previous].el.pause();active=index;const v=media[index].el;await seekVideo(v,0);try{await v.play()}catch(e){status.textContent=`Browser tidak dapat memutar klip ${index+1}.`;}}
+ async function activate(index){if(index===active)return;const previous=active;if(previous>=0)media[previous].el.pause();active=index;const v=media[index].el;try{if(transitionNext!==index)await seekVideo(v,0);await v.play()}catch(e){status.textContent=`Browser tidak dapat memutar klip ${index+1}.`;}}
  try{
   await activate(0);if(audioCtx)await audioCtx.resume();if(voice){voice.currentTime=0;await voice.play().catch(()=>{});}if(music){music.currentTime=0;await music.play().catch(()=>{});}start=performance.now();
   status.textContent=isPreview?'Membuat pratinjau video...':'Menggabungkan enam klip dan audio...';
   await new Promise(resolve=>{function frame(now){const elapsed=(now-start)/1000;if(elapsed>=total){resolve();return;}const bounded=Math.min(elapsed,baseDuration-.001),idx=Math.min(5,Math.floor(bounded/clipDuration)),local=bounded-idx*clipDuration;if(idx!==active)activate(idx).catch(()=>{});ctx.fillStyle='#101510';ctx.fillRect(0,0,540,960);const current=media[idx].el;try{drawCover(ctx,current,540,960)}catch(e){}
-   // Dissolve 0.4 detik di ujung setiap klip; frame pembuka klip berikutnya masuk perlahan.
-   if(idx<5&&local>=clipDuration-transition){const next=media[idx+1].el;const alpha=Math.min(1,(local-(clipDuration-transition))/transition);if(transitionNext!==idx+1){transitionNext=idx+1;seekVideo(next,0).then(()=>{next.pause()}).catch(()=>{});}try{ctx.save();ctx.globalAlpha=alpha;drawCover(ctx,next,540,960);ctx.restore();}catch(e){}}
+   // Slide horizontal 0,4 detik: dua klip saling menutupi, jadi kanvas tidak pernah memperlihatkan latar kosong.
+   if(idx<5&&local>=clipDuration-transition){
+    const nextIndex=idx+1,next=media[nextIndex].el;
+    const progress=Math.max(0,Math.min(1,(local-(clipDuration-transition))/transition));
+    if(transitionNext!==nextIndex){transitionNext=nextIndex;seekVideo(next,0).then(()=>next.play()).catch(()=>{});}
+    try{
+     const offset=Math.round(540*progress);
+     ctx.save();ctx.beginPath();ctx.rect(0,0,540,960);ctx.clip();
+     ctx.save();ctx.translate(-offset,0);drawCover(ctx,current,540,960);ctx.restore();
+     ctx.save();ctx.translate(540-offset,0);drawCover(ctx,next,540,960);ctx.restore();
+     ctx.restore();
+    }catch(e){}
+   }
    if(elapsed<7)drawTitle(ctx,$('videoTitle').value,540,960,elapsed);
    if(elapsed>=baseDuration){media[5].el.pause();}
    if(now-lastStatus>700){status.textContent=`${isPreview?'Pratinjau':'Render'}: adegan ${idx+1}/6 · ${Math.floor(elapsed)} / ${Math.ceil(total)} detik`;lastStatus=now;}requestAnimationFrame(frame);}requestAnimationFrame(frame);});

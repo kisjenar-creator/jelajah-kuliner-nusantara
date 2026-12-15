@@ -1,4 +1,4 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.13
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.14
 
 Isi paket:
 - index.html: aplikasi utama.
@@ -8,12 +8,12 @@ Isi paket:
 Yang dipertahankan dari 0.12:
 - Antrean episode dan prompt produksi.
 - Studio yang menyusun tepat 6 klip video berurutan.
-- Judul pembuka, audio narasi/musik opsional, dan transisi dissolve 0,4 detik.
+- Judul pembuka, audio narasi/musik opsional, dan transisi Slide horizontal 0,4 detik tanpa celah layar hitam.
 - Ekspor WebM vertikal 540x960.
 - Tombol Perbaiki Video dan Setujui Video.
 - Metadata judul/deskripsi dan unduh metadata.
 
-Perubahan 0.13:
+Perubahan 0.13 yang dipertahankan:
 - Kolom OAuth Client ID Web application.
 - Tombol Hubungkan akun YouTube menggunakan Google Identity Services token model.
 - Upload video WebM melalui YouTube Data API videos.insert dengan uploadType=resumable.
@@ -47,6 +47,10 @@ Cara uji aman:
 5. Biarkan privasi Private untuk uji pertama.
 6. Tekan Upload video yang disetujui hanya jika benar-benar siap.
 7. Tunggu hasil dan buka tautan video. Video mungkin masih diproses oleh YouTube.
+
+Perubahan 0.14:
+- Mengganti dissolve menjadi Slide horizontal 0,4 detik. Dua klip saling menutupi saat bergeser agar tidak muncul celah kanvas hitam. Klip berikutnya mulai diputar saat transisi dimulai.
+- Preview dan render final memakai mesin transisi yang sama.
 
 Batasan:
 - Integrasi ini menggunakan token browser sementara. Jika token kedaluwarsa atau halaman ditutup, hubungkan kembali akun.
