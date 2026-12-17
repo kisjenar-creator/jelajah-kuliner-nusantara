@@ -1,4 +1,4 @@
-JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.14
+JELAJAH KULINER NUSANTARA AI — PROTOTYPE 0.15
 
 Isi paket:
 - index.html: aplikasi utama.
@@ -58,3 +58,19 @@ Batasan:
 - Ekspor tetap WebM 540x960; kualitas dan kompatibilitas dipengaruhi perangkat dan browser.
 - Ini belum menyediakan penjadwalan, upload otomatis harian, atau render AI di cloud.
 - Aplikasi belum diuji dengan akun/channel nyata. Keberhasilan akhir bergantung pada izin OAuth, konfigurasi Google Cloud, kuota, jaringan, dan respons YouTube.
+
+
+Perubahan 0.15:
+- Menambahkan Thumbnail Studio untuk menyusun gambar makanan dan teks judul menjadi JPG 1280 × 720 (16:9).
+- Menyediakan preview, label kecil, judul, kalimat pendukung, dan unduh JPG.
+- Menyediakan generator prompt gambar thumbnail AI yang dapat disalin; gambar dasar dibuat melalui layanan pembuat gambar pilihan pengguna, lalu diunggah ke Thumbnail Studio.
+- Thumbnail dibuat lokal di browser dan tidak memerlukan API key.
+
+Cara menggunakan Thumbnail Studio:
+1. Buat gambar makanan 16:9 melalui layanan pembuat gambar AI atau gunakan foto yang memiliki izin.
+2. Buka bagian 5 — AI Thumbnail Studio.
+3. Unggah gambar JPG/PNG/WebP.
+4. Atur judul dan kalimat pendukung.
+5. Periksa preview, lalu tekan Unduh JPG 1280 × 720.
+
+Catatan: Prototype 0.15 belum membuat gambar AI mentah secara otomatis. Fitur ini menyiapkan prompt gambar dan menyusun gambar yang diunggah menjadi thumbnail JPG.
